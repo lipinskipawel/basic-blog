@@ -1,4 +1,4 @@
-import { useHistory, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import useFetch from "./useFetch";
 
 const BlogDetails = () => {
@@ -7,13 +7,13 @@ const BlogDetails = () => {
   const { data: blog, error, isPending } = useFetch(
     `http://localhost:8000/blogs/${id}`
   );
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleDeleteBlog = () => {
     fetch(`http://localhost:8000/blogs/${id}`, {
       method: "DELETE",
     }).then(() => {
-      history.push("/");
+      navigate("/");
     });
   };
 

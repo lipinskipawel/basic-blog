@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const Create = () => {
   const [title, setTitle] = useState("");
@@ -7,7 +7,7 @@ const Create = () => {
   const [author, setAuthor] = useState("mario");
   const [isPending, setIsPending] = useState(false);
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     // preventing page being refreshed
@@ -22,7 +22,7 @@ const Create = () => {
         body: JSON.stringify(blog),
       }).then(() => {
         setIsPending(false);
-        history.push("/");
+        navigate("/");
       });
     }, 1000);
   };
